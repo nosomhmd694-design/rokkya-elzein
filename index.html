@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Rokkya 🌙✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Tajawal:wght@400;700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Galaxy canvas -->
+  <canvas id="galaxy"></canvas>
+  <!-- Confetti + fireworks canvas -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Cursor sparkle trail -->
+  <canvas id="cursor-trail"></canvas>
+
+  <!-- ===== MAIN SCENE ===== -->
+  <div class="scene">
+
+    <!-- Floating top decoration -->
+    <div class="top-deco">
+      <span class="deco-star s1">✦</span>
+      <span class="deco-star s2">✦</span>
+      <span class="deco-star s3">✦</span>
+      <div class="crown">👑</div>
+      <span class="deco-star s4">✦</span>
+      <span class="deco-star s5">✦</span>
+      <span class="deco-star s6">✦</span>
+    </div>
+
+    <!-- Glowing name -->
+    <h1 class="big-name">
+      <span class="line1" id="typedName"></span>
+      <span class="cursor-blink">|</span>
+      <span class="line2">Mohammed Ahmmed Elzein</span>
+    </h1>
+
+    <!-- Age badge -->
+    <div class="age-badge">
+      <span class="age-icon">🎂</span>
+      <span class="age-text">Happy Birthday</span>
+      <span class="age-icon">🎂</span>
+    </div>
+
+    <!-- Photo frame with pulse rings -->
+    <div class="photo-ring">
+      <div class="pulse-ring pr1"></div>
+      <div class="pulse-ring pr2"></div>
+      <div class="pulse-ring pr3"></div>
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="photo-frame" id="photoFrame">
+        <img id="photo" src="photo.jpeg" alt="Rokkya"
+             onerror="this.style.display='none';" />
+        <!-- Sparkle overlay on photo -->
+        <div class="photo-sparkles" id="photoSparkles"></div>
+      </div>
+    </div>
+
+    <!-- Birthday message card -->
+    <div class="msg-card">
+      <div class="msg-divider"></div>
+      <p class="msg-arabic">🌙 كل عام وأنتِ نور وفرح وسعادة 🌙</p>
+      <p class="msg-english">Happy Birthday Queen ✨</p>
+      <p class="msg-sub">يوم ميلادك يستاهل كل نجوم السما 💫</p>
+      <div class="msg-divider"></div>
+    </div>
+
+    <!-- Animated cake -->
+    <div class="cake-row">
+      <div class="mini-cake" id="cake">
+        <div class="mc-flames">
+          <div class="mc-flame"></div>
+          <div class="mc-flame"></div>
+          <div class="mc-flame"></div>
+          <div class="mc-flame"></div>
+          <div class="mc-flame"></div>
+        </div>
+        <div class="mc-top"></div>
+        <div class="mc-mid">
+          <div class="cake-dots"></div>
+        </div>
+        <div class="mc-bot"></div>
+      </div>
+    </div>
+
+    <!-- Sound + Wish buttons -->
+    <div class="btn-row">
+      <button class="sound-btn" id="soundBtn" title="تشغيل الموسيقى">
+        🎵
+      </button>
+      <button class="wish-btn" id="wishBtn">
+        <span class="btn-text">🎊 Make a Wish 🎊</span>
+        <div class="btn-shine"></div>
+      </button>
+    </div>
+
+    <!-- Floating emoji orbit -->
+    <div class="orbit" id="orbit">
+      <span class="orbit-item" style="--i:0">🎀</span>
+      <span class="orbit-item" style="--i:1">💎</span>
+      <span class="orbit-item" style="--i:2">🌸</span>
+      <span class="orbit-item" style="--i:3">✨</span>
+      <span class="orbit-item" style="--i:4">💖</span>
+      <span class="orbit-item" style="--i:5">🎁</span>
+      <span class="orbit-item" style="--i:6">🌙</span>
+      <span class="orbit-item" style="--i:7">🦋</span>
+    </div>
+
+  </div><!-- /scene -->
+
+  <!-- Wish popup -->
+  <div class="wish-overlay" id="wishOverlay">
+    <div class="wish-popup">
+      <div class="popup-confetti" id="popupConfetti"></div>
+      <div class="popup-stars">✨ 💫 ⭐ 💫 ✨</div>
+      <div class="popup-photo">
+        <img src="photo.jpeg" alt="Rokkya"
+             onerror="this.style.display='none';" />
+      </div>
+      <h2>أمنيتك اتحققت! 🎉</h2>
+      <p>كل سنة وأنتِ بألف خير<br/>يا <strong>Rokkya</strong> الغالية 💖<br/>عقبال ميت سنة ✨</p>
+      <button class="close-btn" onclick="closeWish()">شكراً 💝</button>
+    </div>
+  </div>
+
+  <!-- Click ripple element -->
+  <div class="click-ripple" id="clickRipple"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
